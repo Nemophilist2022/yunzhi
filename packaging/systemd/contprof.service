@@ -1,0 +1,31 @@
+[Unit]
+Description=Continuous CPU profiling black box
+Documentation=https://github.com/brendangregg/FlameGraph
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/contprof --config /etc/contprof/config.ini collect
+Restart=always
+RestartSec=5
+User=root
+Group=root
+Nice=5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+RuntimeDirectory=contprof
+StateDirectory=contprof
+LogsDirectory=contprof
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectKernelTunables=false
+ProtectKernelModules=false
+ProtectControlGroups=true
+ReadWritePaths=/var/lib/contprof /var/log/contprof
+LimitNOFILE=65536
+KillSignal=SIGINT
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

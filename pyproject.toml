@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contprof"
+version = "0.1.0"
+description = "Continuous low-overhead Linux CPU profiling black box built around perf."
+requires-python = ">=3.9"
+readme = "README.md"
+authors = [{ name = "contprof maintainers" }]
+license = { text = "Apache-2.0" }
+
+[project.scripts]
+contprof = "contprof.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["contprof"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
